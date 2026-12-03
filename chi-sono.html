@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chi sono & Contatti</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #09090b; color: #fafafa; }
+    .red-pill { background: linear-gradient(180deg, #d244ef 0%, #811198 100%); }
+  </style>
+</head>
+<body class="antialiased pb-20">
+
+  <!-- HEADER A PILLOLA -->
+  <header class="sticky top-4 z-40 px-4 max-w-2xl mx-auto">
+    <nav class="bg-zinc-900/85 backdrop-blur-md border border-zinc-800 rounded-full px-5 py-2.5 flex items-center justify-between shadow-2xl">
+      <a href="index.html" class="font-black tracking-tighter text-lg uppercase">NOME MEDIA</a>
+      <a href="index.html" class="bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-semibold px-5 py-2 rounded-full transition">
+        &larr; Archivio
+      </a>
+    </nav>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 pt-8 space-y-8">
+
+    <!-- CARD PROFILO -->
+    <section class="bg-zinc-950 border border-zinc-800 rounded-[28px] overflow-hidden">
+      <div class="aspect-[16/10] bg-zinc-900 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1200&auto=format&fit=crop" alt="Ritratto fotografo" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-6 space-y-4">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-purple-500">Chi sono</span>
+        <h1 class="text-3xl font-black tracking-tight">Ciao, sono Elisa</h1>
+        <p class="text-zinc-300 text-sm leading-relaxed">
+          Fotografo moto, raduni e sessioni in strada tra i passi di montagna e i circuiti. Cerco di catturare la velocità, i dettagli meccanici e l'atmosfera di ogni uscita.
+        </p>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          Se vuoi organizzare uno shooting privato alla tua moto, un'uscita di gruppo o ricevere gli scatti ad alta risoluzione di un evento, scrivimi direttamente qui sotto.
+        </p>
+      </div>
+    </section>
+
+    <!-- ATTREZZATURA / DETTAGLI -->
+    <section class="bg-zinc-950 border border-zinc-800 rounded-[28px] p-6 space-y-3">
+      <h2 class="text-sm font-bold uppercase tracking-wider text-zinc-400">In breve</h2>
+      <div class="divide-y divide-zinc-800/80 text-sm">
+        <div class="py-3 flex justify-between">
+          <span class="text-zinc-500">Zona</span>
+          <span class="font-medium">Lombardia / Passi Alpini</span>
+        </div>
+        <div class="py-3 flex justify-between">
+          <span class="text-zinc-500">Tipologia</span>
+          <span class="font-medium">Panning, Statiche, Rolling Shot</span>
+        </div>
+        <div class="py-3 flex justify-between">
+          <span class="text-zinc-500">Attrezzatura</span>
+          <span class="font-medium">Corpo macchina + 70-200mm f/2.8</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATTI DIRETTI -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-extrabold px-1">Contattami</h2>
+
+      <a href="https://instagram.com/tuo_profilo" target="_blank" class="red-pill w-full py-4 rounded-full font-bold text-center flex items-center justify-center gap-2 shadow-lg hover:brightness-110 transition">
+        Scrivimi su Instagram &rarr;
+      </a>
+
+      <a href="mailto:tuaemail@esempio.it" class="w-full bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 py-4 rounded-full font-semibold text-center block text-sm transition">
+        Invia un'email (tuaemail@esempio.it)
+      </a>
+
+    </section>
+
+  </main>
+</body>
+</html>

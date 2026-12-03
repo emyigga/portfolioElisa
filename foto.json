@@ -1,0 +1,66 @@
+{
+  "collections": [
+    {
+      "title": "Pomeriggio in Colma",
+      "moto": "Fantic AM 50",
+      "luogo": "Colma di Sormano",
+      "description": "Sessione fotografica pomeridiana alle 15:00 in cima alla Colma di Sormano, con le montagne del Triangolo Lariano sullo sfondo.",
+      "images": [
+        "uploads/IMG_0398.jpg",
+        "uploads/IMG_0399.jpg",
+        "uploads/IMG_0341.jpg",
+        "uploads/IMG_0343.jpg",
+        "uploads/IMG_0345.jpg",
+        "uploads/IMG_0347.jpg",
+        "uploads/IMG_0348.jpg",
+        "uploads/IMG_0349.jpg",
+        "uploads/IMG_0351.jpg",
+        "uploads/IMG_0353.jpg",
+        "uploads/IMG_0397.jpg",
+        "uploads/IMG_0321.jpg",
+        "uploads/IMG_0324.jpg",
+        "uploads/IMG_0325.jpg",
+        "uploads/IMG_0328.jpg",
+        "uploads/IMG_0329.jpg",
+        "uploads/IMG_0331.jpg",
+        "uploads/IMG_0332.jpg",
+        "uploads/IMG_0334.jpg",
+        "uploads/IMG_0337.jpg",
+        "uploads/IMG_0339.jpg",
+        "uploads/IMG_0276.jpg",
+        "uploads/IMG_0278.jpg",
+        "uploads/IMG_0292.jpg",
+        "uploads/IMG_0296.jpg",
+        "uploads/IMG_0297.jpg",
+        "uploads/IMG_0297-2.jpg",
+        "uploads/IMG_0308.jpg",
+        "uploads/IMG_0311.jpg",
+        "uploads/IMG_0314.jpg",
+        "uploads/IMG_0316.jpg",
+        "uploads/IMG_0233.jpg",
+        "uploads/IMG_0240.jpg",
+        "uploads/IMG_0245.jpg",
+        "uploads/IMG_0258.jpg",
+        "uploads/IMG_0272.jpg",
+        "uploads/IMG_0273.jpg",
+        "uploads/IMG_0275.jpg",
+        "uploads/IMG_0275-2.jpg"
+      ]
+    },
+    {
+      "title": "Lago del Segrino",
+      "moto": "Fantic AM 50",
+      "luogo": "Lago del Segrino",
+      "description": "Scatti lungo il Lago del Segrino.",
+      "images": [
+        "uploads/IMG_0454.jpg",
+        "uploads/IMG_0457.jpg",
+        "uploads/IMG_0427.jpg",
+        "uploads/IMG_0427-2.jpg",
+        "uploads/IMG_0440.jpg",
+        "uploads/IMG_0442.jpg",
+        "uploads/IMG_0448.jpg"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elisa Dondi — Portfolio Fotografia Moto</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #09090b; color: #fafafa; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .red-pill { background: linear-gradient(180deg, #d244ef 0%, #811198 100%); }
+  </style>
+</head>
+<body class="antialiased selection:bg-purple-600 selection:text-white pb-12">
+
+  <!-- HEADER A PILLOLA -->
+  <header class="sticky top-4 z-40 px-4 max-w-2xl mx-auto">
+    <nav class="bg-zinc-900/85 backdrop-blur-md border border-zinc-800 rounded-full px-5 py-2.5 flex items-center justify-between shadow-2xl">
+      <a href="index.html" class="font-black tracking-tighter text-lg uppercase">ELISA DONDI</a>
+      <a href="chi-sono.html" class="red-pill text-white text-sm font-semibold px-5 py-2 rounded-full shadow-lg hover:brightness-110 transition">
+        Chi sono
+      </a>
+    </nav>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 pt-6 space-y-14">
+
+    <!-- HERO + CARD STILE PASS -->
+    <section class="relative pt-4">
+      <div class="relative rounded-3xl overflow-hidden h-56 mb-[-56px] border border-zinc-800">
+        <img id="hero-bg" src="uploads/IMG_0454.jpg" alt="Copertina" class="w-full h-full object-cover opacity-65" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#811198] via-transparent to-black/30"></div>
+      </div>
+
+      <!-- Pass Card -->
+      <div class="relative z-10 bg-zinc-950 border border-zinc-800 rounded-[28px] overflow-hidden shadow-2xl">
+        <div class="bg-[#811198] px-5 py-2.5 flex items-center justify-between text-[11px] font-bold tracking-widest uppercase">
+          <span>PRESS / MEDIA PASS</span>
+          <span class="w-10 h-2.5 bg-zinc-950 rounded-full inline-block"></span>
+          <span>PORTFOLIO</span>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <h1 class="text-4xl sm:text-5xl font-black tracking-tight uppercase leading-[0.95]">
+            ELISA<br>DONDI
+          </h1>
+
+          <div class="divide-y divide-zinc-800/80 text-sm border-t border-b border-zinc-800/80">
+            <div class="py-3 flex justify-between items-center">
+              <span class="text-xs uppercase tracking-wider text-zinc-500 font-semibold">Soggetti</span>
+              <span class="font-medium text-zinc-200">Moto, raduni, track day</span>
+            </div>
+            <div class="py-3 flex justify-between items-center">
+              <span class="text-xs uppercase tracking-wider text-zinc-500 font-semibold">Base</span>
+              <span class="font-medium text-zinc-200">Lombardia, Italia</span>
+            </div>
+          </div>
+
+          <a href="chi-sono.html" class="red-pill w-full py-3.5 rounded-full font-bold text-center flex items-center justify-center gap-2 text-base shadow-lg hover:brightness-110 transition">
+            <span>Chi sono e contatti</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 1: ULTIME RACCOLTE -->
+    <section class="space-y-4">
+      <div class="flex items-end justify-between">
+        <h2 class="text-3xl font-extrabold tracking-tight leading-none">Ultime<br>sessioni</h2>
+        <span id="recent-counter" class="text-xs font-semibold bg-zinc-900 border border-zinc-800 px-3 py-1 rounded-full text-zinc-400">
+          Raccolte
+        </span>
+      </div>
+
+      <div id="recent-carousel" class="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2">
+        <!-- Popolato da JS -->
+      </div>
+    </section>
+
+    <!-- SEZIONE 2: L'ARCHIVIO (Filtri per Moto e Luogo) -->
+    <section class="space-y-5">
+      <div class="space-y-2">
+        <h2 class="text-3xl font-extrabold tracking-tight">L'archivio</h2>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          Apri una raccolta per vedere tutti gli scatti della sessione, oppure filtra per moto e luogo.
+        </p>
+      </div>
+
+      <!-- Barra Filtri -->
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="filter-moto" class="block text-[11px] uppercase tracking-wider text-zinc-500 font-semibold mb-1.5">Moto</label>
+          <select id="filter-moto" class="w-full bg-zinc-900 border border-zinc-800 text-zinc-100 text-sm rounded-2xl px-3.5 py-2.5 focus:outline-none focus:border-purple-500">
+            <option value="all">Tutte le moto</option>
+          </select>
+        </div>
+        <div>
+          <label for="filter-luogo" class="block text-[11px] uppercase tracking-wider text-zinc-500 font-semibold mb-1.5">Luogo</label>
+          <select id="filter-luogo" class="w-full bg-zinc-900 border border-zinc-800 text-zinc-100 text-sm rounded-2xl px-3.5 py-2.5 focus:outline-none focus:border-purple-500">
+            <option value="all">Tutti i luoghi</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Intestazione risultati -->
+      <div class="flex items-center justify-between pt-1">
+        <div class="flex items-baseline gap-2.5">
+          <h3 id="archive-title" class="text-xl font-bold">Tutte le raccolte</h3>
+          <span id="archive-count" class="text-xs text-zinc-500 font-medium">0 raccolte</span>
+        </div>
+        <button id="reset-filters" class="hidden text-xs text-purple-400 hover:text-purple-300 font-medium">
+          Azzera filtri
+        </button>
+      </div>
+
+      <!-- Elenco Raccolte -->
+      <div id="collections-grid" class="grid grid-cols-1 gap-5">
+        <!-- Popolato da JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER CON CONTATTI -->
+  <footer class="w-full bg-zinc-950 border-t border-zinc-800 mt-16 py-10 px-4">
+    <div class="max-w-2xl mx-auto space-y-6">
+      <div class="space-y-1">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-purple-400">Contatti</span>
+        <h3 class="text-2xl font-black tracking-tight">Vuoi uno shooting?</h3>
+        <p class="text-sm text-zinc-400">Scrivimi per sessioni private, raduni o scatti ad alta risoluzione.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <a href="https://instagram.com/tuo_profilo" target="_blank" class="red-pill py-3 px-4 rounded-full font-bold text-sm text-center text-white shadow-lg hover:brightness-110 transition">
+          Instagram
+        </a>
+        <a href="https://wa.me/390000000000" target="_blank" class="bg-zinc-900 border border-zinc-800 hover:border-zinc-700 hover:bg-zinc-800/80 py-3 px-4 rounded-full font-semibold text-sm text-center text-zinc-200 transition">
+          WhatsApp
+        </a>
+        <a href="mailto:tuaemail@esempio.it" class="bg-zinc-900 border border-zinc-800 hover:border-zinc-700 hover:bg-zinc-800/80 py-3 px-4 rounded-full font-semibold text-sm text-center text-zinc-200 transition">
+          Email
+        </a>
+      </div>
+
+      <div class="pt-5 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+        <span>&copy; 2026 Elisa Dondi. Tutti i diritti riservati.</span>
+        <a href="chi-sono.html" class="text-zinc-400 hover:text-white transition">Chi sono &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODALE GALLERIA DELLA RACCOLTA -->
+  <div id="album-modal" class="fixed inset-0 z-[55] bg-[#09090b] hidden flex-col overflow-y-auto">
+    <div class="sticky top-0 z-10 bg-[#09090b]/90 backdrop-blur-md border-b border-zinc-800 px-4 py-4">
+      <div class="max-w-3xl mx-auto flex items-center justify-between gap-4">
+        <div>
+          <h3 id="album-title" class="text-xl font-black tracking-tight"></h3>
+          <p id="album-meta" class="text-xs text-zinc-400 mt-0.5"></p>
+        </div>
+        <button id="close-album" class="bg-zinc-900 border border-zinc-700 text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-zinc-800 shrink-0">
+          Chiudi &times;
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-3xl mx-auto w-full px-4 py-6 space-y-6">
+      <p id="album-desc" class="text-sm text-zinc-300 leading-relaxed"></p>
+      <!-- Griglia di tutte le foto nella raccolta -->
+      <div id="album-photos-grid" class="columns-1 sm:columns-2 gap-4 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX SINGOLA FOTO A SCHERMO INTERO (Con frecce avanti/indietro) -->
+  <div id="lightbox" class="fixed inset-0 z-[60] bg-black/95 hidden flex-col justify-between p-4 sm:p-6">
+    <div class="flex items-center justify-between">
+      <span id="lb-counter" class="text-xs font-semibold bg-zinc-900 border border-zinc-800 px-3 py-1.5 rounded-full text-zinc-300">1 / 1</span>
+      <button id="close-lightbox" class="bg-zinc-900 border border-zinc-800 text-white w-10 h-10 rounded-full flex items-center justify-center text-xl hover:bg-zinc-800">&times;</button>
+    </div>
+
+    <div class="relative flex-1 flex items-center justify-center overflow-hidden my-3">
+      <button id="prev-photo" class="absolute left-2 z-10 bg-zinc-900/80 border border-zinc-700 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-zinc-800">&larr;</button>
+      <img id="lb-img" src="" alt="" class="max-h-full max-w-full rounded-2xl object-contain" />
+      <button id="next-photo" class="absolute right-2 z-10 bg-zinc-900/80 border border-zinc-700 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-zinc-800">&rarr;</button>
+    </div>
+  </div>
+
+  <script>
+    let allCollections = [];
+    let currentAlbumImages = [];
+    let currentPhotoIndex = 0;
+
+    async function initPortfolio() {
+      try {
+        const res = await fetch('foto.json');
+        const data = await res.json();
+        allCollections = data.collections || [];
+        if (allCollections[0]?.images?.[0]) {
+          document.getElementById('hero-bg').src = allCollections[0].images[0];
+        }
+        populateFilters();
+        renderRecent();
+        renderArchive();
+      } catch (e) {
+        console.error('Errore nel caricamento di foto.json:', e);
+      }
+    }
+
+    function populateFilters() {
+      const motoSelect = document.getElementById('filter-moto');
+      const luogoSelect = document.getElementById('filter-luogo');
+
+      const motos = [...new Set(allCollections.map(c => c.moto).filter(Boolean))].sort();
+      const luoghi = [...new Set(allCollections.map(c => c.luogo).filter(Boolean))].sort();
+
+      motos.forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = m;
+        opt.textContent = m;
+        motoSelect.appendChild(opt);
+      });
+
+      luoghi.forEach(l => {
+        const opt = document.createElement('option');
+        opt.value = l;
+        opt.textContent = l;
+        luogoSelect.appendChild(opt);
+      });
+
+      motoSelect.addEventListener('change', renderArchive);
+      luogoSelect.addEventListener('change', renderArchive);
+      document.getElementById('reset-filters').addEventListener('click', () => {
+        motoSelect.value = 'all';
+        luogoSelect.value = 'all';
+        renderArchive();
+      });
+    }
+
+    function renderRecent() {
+      const container = document.getElementById('recent-carousel');
+      const recent = allCollections.slice(0, 4);
+      document.getElementById('recent-counter').textContent = `${recent.length} ${recent.length === 1 ? 'raccolta' : 'raccolte'}`;
+
+      container.innerHTML = recent.map((col, idx) => {
+        const cover = col.images?.[0] || '';
+        const count = col.images?.length || 0;
+        return `
+          <article onclick="openAlbum(${idx})" class="snap-start shrink-0 w-[88%] sm:w-[75%] bg-zinc-950 border border-zinc-900 rounded-3xl overflow-hidden cursor-pointer group">
+            <div class="relative aspect-[16/10] overflow-hidden bg-zinc-900">
+              <img src="${cover}" alt="${col.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+              <span class="absolute top-3 right-3 bg-black/75 backdrop-blur-md border border-zinc-700 text-white text-xs font-bold px-3 py-1 rounded-full">
+                ${count} foto
+              </span>
+            </div>
+            <div class="p-4 space-y-1.5">
+              <h3 class="text-xl font-bold leading-tight">${col.title}</h3>
+              <p class="text-xs text-zinc-400">${col.moto} &middot; ${col.luogo}</p>
+              ${col.description ? `<p class="text-sm text-zinc-300 line-clamp-2 pt-1">${col.description}</p>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderArchive() {
+      const selectedMoto = document.getElementById('filter-moto').value;
+      const selectedLuogo = document.getElementById('filter-luogo').value;
+      const resetBtn = document.getElementById('reset-filters');
+
+      const filtered = allCollections.filter(c => {
+        const matchMoto = selectedMoto === 'all' || c.moto === selectedMoto;
+        const matchLuogo = selectedLuogo === 'all' || c.luogo === selectedLuogo;
+        return matchMoto && matchLuogo;
+      });
+
+      const isFiltered = selectedMoto !== 'all' || selectedLuogo !== 'all';
+      resetBtn.classList.toggle('hidden', !isFiltered);
+
+      let titleText = 'Tutte le raccolte';
+      if (selectedMoto !== 'all' && selectedLuogo !== 'all') titleText = `${selectedMoto} · ${selectedLuogo}`;
+      else if (selectedMoto !== 'all') titleText = selectedMoto;
+      else if (selectedLuogo !== 'all') titleText = selectedLuogo;
+
+      document.getElementById('archive-title').textContent = titleText;
+      document.getElementById('archive-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'raccolta' : 'raccolte'}`;
+
+      const grid = document.getElementById('collections-grid');
+      grid.innerHTML = filtered.map(col => {
+        const realIndex = allCollections.indexOf(col);
+        const cover = col.images?.[0] || '';
+        const previews = (col.images || []).slice(1, 4);
+        const count = col.images?.length || 0;
+
+        return `
+          <article onclick="openAlbum(${realIndex})" class="bg-zinc-950 border border-zinc-800/90 hover:border-zinc-700 rounded-[28px] overflow-hidden cursor-pointer group transition">
+            <div class="relative aspect-[16/10] bg-zinc-900 overflow-hidden">
+              <img src="${cover}" alt="${col.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent opacity-80"></div>
+              <span class="absolute top-3.5 right-3.5 bg-[#811198] text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg">
+                Apri galleria &middot; ${count} foto
+              </span>
+            </div>
+
+            <div class="p-5 space-y-4">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-extrabold text-xl tracking-tight">${col.title}</h4>
+                </div>
+                <p class="text-xs text-zinc-400 mt-1">${col.moto} &middot; ${col.luogo}</p>
+                ${col.description ? `<p class="text-sm text-zinc-300 mt-2 leading-relaxed">${col.description}</p>` : ''}
+              </div>
+
+              ${previews.length > 0 ? `
+                <div class="grid grid-cols-3 gap-2 pt-1">
+                  ${previews.map(img => `
+                    <div class="aspect-square rounded-xl overflow-hidden bg-zinc-900">
+                      <img src="${img}" alt="" class="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition" loading="lazy" />
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openAlbum(index) {
+      const col = allCollections[index];
+      if (!col) return;
+      currentAlbumImages = col.images || [];
+
+      document.getElementById('album-title').textContent = col.title;
+      document.getElementById('album-meta').textContent = `${col.moto} · ${col.luogo} · ${currentAlbumImages.length} foto`;
+      document.getElementById('album-desc').textContent = col.description || '';
+
+      const grid = document.getElementById('album-photos-grid');
+      grid.innerHTML = currentAlbumImages.map((img, i) => `
+        <div onclick="openLightbox(${i})" class="break-inside-avoid rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 cursor-pointer group">
+          <img src="${img}" alt="${col.title} ${i + 1}" class="w-full h-auto object-cover group-hover:opacity-90 transition" loading="lazy" />
+        </div>
+      `).join('');
+
+      const modal = document.getElementById('album-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    document.getElementById('close-album').addEventListener('click', () => {
+      const modal = document.getElementById('album-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    });
+
+    function openLightbox(index) {
+      currentPhotoIndex = index;
+      updateLightbox();
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function updateLightbox() {
+      document.getElementById('lb-img').src = currentAlbumImages[currentPhotoIndex];
+      document.getElementById('lb-counter').textContent = `${currentPhotoIndex + 1} / ${currentAlbumImages.length}`;
+    }
+
+    document.getElementById('prev-photo').addEventListener('click', (e) => {
+      e.stopPropagation();
+      currentPhotoIndex = (currentPhotoIndex - 1 + currentAlbumImages.length) % currentAlbumImages.length;
+      updateLightbox();
+    });
+
+    document.getElementById('next-photo').addEventListener('click', (e) => {
+      e.stopPropagation();
+      currentPhotoIndex = (currentPhotoIndex + 1) % currentAlbumImages.length;
+      updateLightbox();
+    });
+
+    document.getElementById('close-lightbox').addEventListener('click', () => {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('lightbox').classList.add('hidden');
+        document.getElementById('lightbox').classList.remove('flex');
+        document.getElementById('album-modal').classList.add('hidden');
+        document.getElementById('album-modal').classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+    });
+
+    initPortfolio();
+  </script>
+</body>
+</html>

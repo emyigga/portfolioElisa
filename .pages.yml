@@ -1,0 +1,35 @@
+media:
+  input: uploads
+  output: uploads
+
+content:
+  - name: collections
+    label: Raccolte Foto
+    path: foto.json
+    type: file
+    fields:
+      - name: collections
+        label: Elenco Raccolte
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Titolo Raccolta (es. Pomeriggio in Colma)
+            type: string
+            required: true
+          - name: moto
+            label: Modello Moto (es. Fantic AM 50)
+            type: string
+            required: true
+          - name: luogo
+            label: Luogo (es. Colma di Sormano)
+            type: string
+            required: true
+          - name: description
+            label: Descrizione breve (opzionale)
+            type: text
+          - name: images
+            label: Foto della raccolta (la prima sarà la copertina)
+            type: image
+            list: true
+            required: true

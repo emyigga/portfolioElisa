@@ -36,8 +36,9 @@ async function initPortfolio() {
 }
 
 function populateFilters() {
-  const catSelect = document.getElementById('filter-categoria');
+  const catSelect = document.getElementById('filter-categoria') || document.getElementById('filter-moto');
   const luogoSelect = document.getElementById('filter-luogo');
+  if (!catSelect || !luogoSelect) return;
 
   const categorie = [...new Set(allCollections.map(getCategory).filter(Boolean))].sort();
   const luoghi = [...new Set(allCollections.map(c => c.luogo).filter(Boolean))].sort();
@@ -93,7 +94,7 @@ function renderRecent() {
 }
 
 function renderArchive() {
-  const catSelect = document.getElementById('filter-categoria');
+  const catSelect = document.getElementById('filter-categoria') || document.getElementById('filter-moto');
   const luogoSelect = document.getElementById('filter-luogo');
   const selectedCat = catSelect.value;
   const selectedLuogo = luogoSelect.value;

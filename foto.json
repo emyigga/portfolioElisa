@@ -52,6 +52,49 @@
         "uploads/IMG_0442.jpg",
         "uploads/IMG_0448.jpg"
       ]
+    },
+    {
+      "title": "MOTOSPORT",
+      "moto": "GT Open, Track Days",
+      "luogo": "Autodromo di Monza",
+      "description": "Scatti in pista all'Autodromo di Monza: GT Open e Track Days; tra auto in pista e box.",
+      "images": [
+        "uploads/IMG_9691-Topaz-Sharpen-Strong-Denoise.jpg",
+        "uploads/IMG_9685.jpg",
+        "uploads/IMG_9716-Topaz-Sharpen-Strong-Denoise.jpg",
+        "uploads/IMG_9698-Topaz-Sharpen-Strong-Denoise.jpg",
+        "uploads/IMG_9690.jpg",
+        "uploads/IMG_9719.jpg",
+        "uploads/IMG_9742.jpg",
+        "uploads/IMG_9714-Topaz-Sharpen-Strong-Denoise.jpg"
+      ]
+    },
+    {
+      "title": "Ritratti",
+      "moto": "Sessione individuale",
+      "luogo": "Parco dei Tre Laghi, Gravellona Lomellina",
+      "description": "Scatti all'aperto: primi piani e pose",
+      "images": [
+        "uploads/IMG_9480.jpg",
+        "uploads/IMG_9545.jpg",
+        "uploads/IMG_9500.jpg",
+        "uploads/IMG_9448.jpg",
+        "uploads/IMG_9458.jpg",
+        "uploads/IMG_9473.jpg",
+        "uploads/IMG_9440.jpg",
+        "uploads/IMG_9608.jpg",
+        "uploads/IMG_9594.jpg",
+        "uploads/IMG_9745.jpg",
+        "uploads/IMG_9753.jpg",
+        "uploads/IMG_9694.jpg",
+        "uploads/IMG_9710.jpg",
+        "uploads/IMG_9701.jpg",
+        "uploads/IMG_9515.jpg",
+        "uploads/IMG_9537.jpg",
+        "uploads/IMG_9681.jpg",
+        "uploads/IMG_9737.jpg",
+        "uploads/IMG_9601.jpg"
+      ]
     }
   ]
 }

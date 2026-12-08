@@ -278,3 +278,12 @@ img { display: block; max-width: 100%; }
   .sm\:flex-row { flex-direction: row; }
   .sm\:columns-2 { columns: 2; }
 }
+
+/* Posizionamento pulsante Torna su & bordo filtri attivi */
+.bottom-5 { bottom: 1.25rem; }
+.right-5 { right: 1.25rem; }
+.border-purple-500 { border-color: #a855f7; }
+
+@media (min-width: 640px) {
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

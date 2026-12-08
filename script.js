@@ -11,7 +11,7 @@ function getCategory(col) {
   return col.categoria || col.moto || '';
 }
 
-// Blocca tasto destro e trascinamento sulle immagini (attivo su tutte le pagine)
+// Blocca tasto destro e trascinamento sulle immagini
 document.addEventListener('contextmenu', (e) => {
   if (e.target.tagName === 'IMG') e.preventDefault();
 });
@@ -93,9 +93,15 @@ function renderRecent() {
 }
 
 function renderArchive() {
-  const selectedCat = document.getElementById('filter-categoria').value;
-  const selectedLuogo = document.getElementById('filter-luogo').value;
+  const catSelect = document.getElementById('filter-categoria');
+  const luogoSelect = document.getElementById('filter-luogo');
+  const selectedCat = catSelect.value;
+  const selectedLuogo = luogoSelect.value;
   const resetBtn = document.getElementById('reset-filters');
+
+  // Evidenzia il bordo del filtro quando è attivo
+  catSelect.classList.toggle('border-purple-500', selectedCat !== 'all');
+  luogoSelect.classList.toggle('border-purple-500', selectedLuogo !== 'all');
 
   const filtered = allCollections.filter(c => {
     const matchCat = selectedCat === 'all' || getCategory(c) === selectedCat;
@@ -143,8 +149,8 @@ function renderArchive() {
 
           ${previews.length > 0 ? `
             <div class="grid grid-cols-3 gap-2 pt-1">
-              ${previews.map(img => `
-                <div class="aspect-square rounded-xl overflow-hidden bg-zinc-900">
+              ${previews.map((img, pIdx) => `
+                <div onclick="openDirectPhoto(event, ${realIndex}, ${pIdx + 1})" class="aspect-square rounded-xl overflow-hidden bg-zinc-900 border border-zinc-800 hover:border-purple-500 transition">
                   <img src="${getThumb(img)}" onerror="this.onerror=null;this.src='${img}'" alt="" class="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition" loading="lazy" decoding="async" />
                 </div>
               `).join('')}
@@ -154,6 +160,14 @@ function renderArchive() {
       </article>
     `;
   }).join('');
+}
+
+function openDirectPhoto(event, albumIndex, photoIndex) {
+  event.stopPropagation();
+  const col = allCollections[albumIndex];
+  if (!col) return;
+  currentAlbumImages = col.images || [];
+  openLightbox(photoIndex);
 }
 
 function openAlbum(index) {
@@ -205,16 +219,26 @@ function updateLightbox() {
   }
 }
 
-document.getElementById('prev-photo')?.addEventListener('click', (e) => {
-  e.stopPropagation();
+function showPrevPhoto() {
+  if (!currentAlbumImages.length) return;
   currentPhotoIndex = (currentPhotoIndex - 1 + currentAlbumImages.length) % currentAlbumImages.length;
   updateLightbox();
+}
+
+function showNextPhoto() {
+  if (!currentAlbumImages.length) return;
+  currentPhotoIndex = (currentPhotoIndex + 1) % currentAlbumImages.length;
+  updateLightbox();
+}
+
+document.getElementById('prev-photo')?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  showPrevPhoto();
 });
 
 document.getElementById('next-photo')?.addEventListener('click', (e) => {
   e.stopPropagation();
-  currentPhotoIndex = (currentPhotoIndex + 1) % currentAlbumImages.length;
-  updateLightbox();
+  showNextPhoto();
 });
 
 document.getElementById('close-lightbox')?.addEventListener('click', () => {
@@ -223,16 +247,40 @@ document.getElementById('close-lightbox')?.addEventListener('click', () => {
   lb.classList.remove('flex');
 });
 
+// Navigazione da tastiera (Frecce + Esc)
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    document.getElementById('lightbox')?.classList.add('hidden');
-    document.getElementById('lightbox')?.classList.remove('flex');
+  const lb = document.getElementById('lightbox');
+  const isLightboxOpen = lb && !lb.classList.contains('hidden');
+
+  if (isLightboxOpen && e.key === 'ArrowLeft') {
+    showPrevPhoto();
+  } else if (isLightboxOpen && e.key === 'ArrowRight') {
+    showNextPhoto();
+  } else if (e.key === 'Escape') {
+    lb?.classList.add('hidden');
+    lb?.classList.remove('flex');
     document.getElementById('album-modal')?.classList.add('hidden');
     document.getElementById('album-modal')?.classList.remove('flex');
     document.body.style.overflow = '';
   }
 });
 
+// Scorrimento con swipe su smartphone nel Lightbox
+let touchStartX = 0;
+const lightboxEl = document.getElementById('lightbox');
+lightboxEl?.addEventListener('touchstart', (e) => {
+  touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+
+lightboxEl?.addEventListener('touchend', (e) => {
+  const diffX = e.changedTouches[0].screenX - touchStartX;
+  if (Math.abs(diffX) > 45) {
+    if (diffX > 0) showPrevPhoto();
+    else showNextPhoto();
+  }
+}, { passive: true });
+
+// Frecce e rotellina carosello Ultime sessioni
 const recentCarousel = document.getElementById('recent-carousel');
 document.getElementById('recent-prev')?.addEventListener('click', () => {
   recentCarousel?.scrollBy({ left: -350, behavior: 'smooth' });
@@ -246,5 +294,18 @@ recentCarousel?.addEventListener('wheel', (e) => {
     recentCarousel.scrollLeft += e.deltaY;
   }
 }, { passive: false });
+
+// Pulsante Torna su
+const backToTopBtn = document.getElementById('back-to-top');
+window.addEventListener('scroll', () => {
+  if (!backToTopBtn) return;
+  const shouldShow = window.scrollY > 500;
+  backToTopBtn.classList.toggle('hidden', !shouldShow);
+  backToTopBtn.classList.toggle('flex', shouldShow);
+}, { passive: true });
+
+backToTopBtn?.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
 
 initPortfolio();

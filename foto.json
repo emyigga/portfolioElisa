@@ -52,6 +52,22 @@
         "uploads/IMG_0442.jpg",
         "uploads/IMG_0448.jpg"
       ]
+    },
+    {
+      "title": "MOTOSPORT",
+      "moto": "GT Open, Track Days",
+      "luogo": "Autodromo di Monza",
+      "description": "Scatti in pista all'Autodromo di Monza: GT Open e Track Days; tra auto in pista e box.",
+      "images": [
+        "uploads/IMG_9691-Topaz-Sharpen-Strong-Denoise.jpg",
+        "uploads/IMG_9685.jpg",
+        "uploads/IMG_9716-Topaz-Sharpen-Strong-Denoise.jpg",
+        "uploads/IMG_9698-Topaz-Sharpen-Strong-Denoise.jpg",
+        "uploads/IMG_9690.jpg",
+        "uploads/IMG_9719.jpg",
+        "uploads/IMG_9742.jpg",
+        "uploads/IMG_9714-Topaz-Sharpen-Strong-Denoise.jpg"
+      ]
     }
   ]
 }

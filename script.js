@@ -7,6 +7,10 @@ function getThumb(path) {
   return path.startsWith('uploads/') ? path.replace('uploads/', 'uploads/thumbs/') : path;
 }
 
+function getCategory(col) {
+  return col.categoria || col.moto || '';
+}
+
 // Blocca tasto destro e trascinamento sulle immagini (attivo su tutte le pagine)
 document.addEventListener('contextmenu', (e) => {
   if (e.target.tagName === 'IMG') e.preventDefault();
@@ -32,17 +36,17 @@ async function initPortfolio() {
 }
 
 function populateFilters() {
-  const motoSelect = document.getElementById('filter-moto');
+  const catSelect = document.getElementById('filter-categoria');
   const luogoSelect = document.getElementById('filter-luogo');
 
-  const motos = [...new Set(allCollections.map(c => c.moto).filter(Boolean))].sort();
+  const categorie = [...new Set(allCollections.map(getCategory).filter(Boolean))].sort();
   const luoghi = [...new Set(allCollections.map(c => c.luogo).filter(Boolean))].sort();
 
-  motos.forEach(m => {
+  categorie.forEach(cat => {
     const opt = document.createElement('option');
-    opt.value = m;
-    opt.textContent = m;
-    motoSelect.appendChild(opt);
+    opt.value = cat;
+    opt.textContent = cat;
+    catSelect.appendChild(opt);
   });
 
   luoghi.forEach(l => {
@@ -52,10 +56,10 @@ function populateFilters() {
     luogoSelect.appendChild(opt);
   });
 
-  motoSelect.addEventListener('change', renderArchive);
+  catSelect.addEventListener('change', renderArchive);
   luogoSelect.addEventListener('change', renderArchive);
   document.getElementById('reset-filters')?.addEventListener('click', () => {
-    motoSelect.value = 'all';
+    catSelect.value = 'all';
     luogoSelect.value = 'all';
     renderArchive();
   });
@@ -69,6 +73,7 @@ function renderRecent() {
   container.innerHTML = recent.map((col, idx) => {
     const cover = col.images?.[0] || '';
     const count = col.images?.length || 0;
+    const cat = getCategory(col);
     return `
       <article onclick="openAlbum(${idx})" class="snap-start shrink-0 w-[88%] sm:w-[75%] bg-zinc-950 border border-zinc-900 rounded-3xl overflow-hidden cursor-pointer group">
         <div class="relative aspect-[16/10] overflow-hidden bg-zinc-900">
@@ -79,7 +84,7 @@ function renderRecent() {
         </div>
         <div class="p-4 space-y-1.5">
           <h3 class="text-xl font-bold leading-tight">${col.title}</h3>
-          <p class="text-xs text-zinc-400">${col.moto} &middot; ${col.luogo}</p>
+          <p class="text-xs text-zinc-400">${cat} &middot; ${col.luogo}</p>
           ${col.description ? `<p class="text-sm text-zinc-300 line-clamp-2 pt-1">${col.description}</p>` : ''}
         </div>
       </article>
@@ -88,22 +93,22 @@ function renderRecent() {
 }
 
 function renderArchive() {
-  const selectedMoto = document.getElementById('filter-moto').value;
+  const selectedCat = document.getElementById('filter-categoria').value;
   const selectedLuogo = document.getElementById('filter-luogo').value;
   const resetBtn = document.getElementById('reset-filters');
 
   const filtered = allCollections.filter(c => {
-    const matchMoto = selectedMoto === 'all' || c.moto === selectedMoto;
+    const matchCat = selectedCat === 'all' || getCategory(c) === selectedCat;
     const matchLuogo = selectedLuogo === 'all' || c.luogo === selectedLuogo;
-    return matchMoto && matchLuogo;
+    return matchCat && matchLuogo;
   });
 
-  const isFiltered = selectedMoto !== 'all' || selectedLuogo !== 'all';
+  const isFiltered = selectedCat !== 'all' || selectedLuogo !== 'all';
   resetBtn.classList.toggle('hidden', !isFiltered);
 
   let titleText = 'Tutte le raccolte';
-  if (selectedMoto !== 'all' && selectedLuogo !== 'all') titleText = `${selectedMoto} · ${selectedLuogo}`;
-  else if (selectedMoto !== 'all') titleText = selectedMoto;
+  if (selectedCat !== 'all' && selectedLuogo !== 'all') titleText = `${selectedCat} · ${selectedLuogo}`;
+  else if (selectedCat !== 'all') titleText = selectedCat;
   else if (selectedLuogo !== 'all') titleText = selectedLuogo;
 
   document.getElementById('archive-title').textContent = titleText;
@@ -115,6 +120,7 @@ function renderArchive() {
     const cover = col.images?.[0] || '';
     const previews = (col.images || []).slice(1, 4);
     const count = col.images?.length || 0;
+    const cat = getCategory(col);
 
     return `
       <article onclick="openAlbum(${realIndex})" class="bg-zinc-950 border border-zinc-800/90 hover:border-zinc-700 rounded-[28px] overflow-hidden cursor-pointer group transition">
@@ -131,7 +137,7 @@ function renderArchive() {
             <div class="flex items-center justify-between gap-2">
               <h4 class="font-extrabold text-xl tracking-tight">${col.title}</h4>
             </div>
-            <p class="text-xs text-zinc-400 mt-1">${col.moto} &middot; ${col.luogo}</p>
+            <p class="text-xs text-zinc-400 mt-1">${cat} &middot; ${col.luogo}</p>
             ${col.description ? `<p class="text-sm text-zinc-300 mt-2 leading-relaxed">${col.description}</p>` : ''}
           </div>
 
@@ -154,9 +160,10 @@ function openAlbum(index) {
   const col = allCollections[index];
   if (!col) return;
   currentAlbumImages = col.images || [];
+  const cat = getCategory(col);
 
   document.getElementById('album-title').textContent = col.title;
-  document.getElementById('album-meta').textContent = `${col.moto} · ${col.luogo} · ${currentAlbumImages.length} foto`;
+  document.getElementById('album-meta').textContent = `${cat} · ${col.luogo} · ${currentAlbumImages.length} foto`;
   document.getElementById('album-desc').textContent = col.description || '';
 
   const grid = document.getElementById('album-photos-grid');
@@ -191,7 +198,6 @@ function updateLightbox() {
   document.getElementById('lb-img').src = currentAlbumImages[currentPhotoIndex];
   document.getElementById('lb-counter').textContent = `${currentPhotoIndex + 1} / ${currentAlbumImages.length}`;
 
-  // Precarica in background la foto successiva per renderla istantanea
   if (currentAlbumImages.length > 1) {
     const nextIdx = (currentPhotoIndex + 1) % currentAlbumImages.length;
     const preloadNext = new Image();

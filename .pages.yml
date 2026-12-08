@@ -17,10 +17,16 @@ content:
             label: Titolo Raccolta (es. Pomeriggio in Colma)
             type: string
             required: true
-          - name: moto
-            label: Modello Moto (es. Fantic AM 50)
-            type: string
+          - name: categoria
+            label: Categoria
+            type: select
             required: true
+            options:
+              creatable: true
+              values:
+                - Moto
+                - Auto
+                - Ritratti
           - name: luogo
             label: Luogo (es. Colma di Sormano)
             type: string

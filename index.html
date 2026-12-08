@@ -13,6 +13,12 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .red-pill { background: linear-gradient(180deg, #d244ef 0%, #811198 100%); }
   </style>
+
+  <!-- Vercel Web Analytics -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="antialiased selection:bg-purple-600 selection:text-white pb-12 select-none" style="-webkit-touch-callout: none;">
 
@@ -404,8 +410,6 @@
         document.body.style.overflow = '';
       }
     });
-
-    initPortfolio();
   </script>
 </body>
 </html>

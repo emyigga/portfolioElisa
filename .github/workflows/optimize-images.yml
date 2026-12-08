@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'uploads/**'
+      - '!uploads/thumbs/**'
 
 permissions:
   contents: write
@@ -20,16 +21,21 @@ jobs:
       - name: Installa ImageMagick
         run: sudo apt-get update && sudo apt-get install -y imagemagick
 
-      - name: Ridimensiona (max 1600px) e comprimi all'80%
+      - name: Ottimizza originali (1600px) e crea miniature (600px)
         run: |
-          find uploads -type f \( -iname "*.jpg" -o -iname "*.jpeg" \) -exec mogrify -resize "1600x1600>" -quality 80 {} +
+          find uploads -path "uploads/thumbs" -prune -o -type f \( -iname "*.jpg" -o -iname "*.jpeg" \) -print0 | while IFS= read -r -d '' file; do
+            rel="${file#uploads/}"
+            mkdir -p "uploads/thumbs/$(dirname "$rel")"
+            convert "$file" -resize "600x600>" -quality 75 "uploads/thumbs/$rel"
+            mogrify -resize "1600x1600>" -quality 80 "$file"
+          done
 
-      - name: Salva le foto ottimizzate su GitHub
+      - name: Salva su GitHub
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add uploads
           if ! git diff --staged --quiet; then
-            git commit -m "Ottimizzazione automatica immagini [skip ci]"
+            git commit -m "Ottimizzazione immagini e miniature [skip ci]"
             git push
           fi

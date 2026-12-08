@@ -2,6 +2,11 @@ let allCollections = [];
 let currentAlbumImages = [];
 let currentPhotoIndex = 0;
 
+function getThumb(path) {
+  if (!path) return '';
+  return path.startsWith('uploads/') ? path.replace('uploads/', 'uploads/thumbs/') : path;
+}
+
 // Blocca tasto destro e trascinamento sulle immagini (attivo su tutte le pagine)
 document.addEventListener('contextmenu', (e) => {
   if (e.target.tagName === 'IMG') e.preventDefault();
@@ -67,7 +72,7 @@ function renderRecent() {
     return `
       <article onclick="openAlbum(${idx})" class="snap-start shrink-0 w-[88%] sm:w-[75%] bg-zinc-950 border border-zinc-900 rounded-3xl overflow-hidden cursor-pointer group">
         <div class="relative aspect-[16/10] overflow-hidden bg-zinc-900">
-          <img src="${cover}" alt="${col.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" decoding="async" />
+          <img src="${getThumb(cover)}" onerror="this.onerror=null;this.src='${cover}'" alt="${col.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" decoding="async" />
           <span class="absolute top-3 right-3 bg-black/75 backdrop-blur-md border border-zinc-700 text-white text-xs font-bold px-3 py-1 rounded-full">
             ${count} foto
           </span>
@@ -114,7 +119,7 @@ function renderArchive() {
     return `
       <article onclick="openAlbum(${realIndex})" class="bg-zinc-950 border border-zinc-800/90 hover:border-zinc-700 rounded-[28px] overflow-hidden cursor-pointer group transition">
         <div class="relative aspect-[16/10] bg-zinc-900 overflow-hidden">
-          <img src="${cover}" alt="${col.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" decoding="async" />
+          <img src="${getThumb(cover)}" onerror="this.onerror=null;this.src='${cover}'" alt="${col.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" decoding="async" />
           <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent opacity-80"></div>
           <span class="absolute top-3.5 right-3.5 bg-[#811198] text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-lg">
             Apri galleria &middot; ${count} foto
@@ -134,7 +139,7 @@ function renderArchive() {
             <div class="grid grid-cols-3 gap-2 pt-1">
               ${previews.map(img => `
                 <div class="aspect-square rounded-xl overflow-hidden bg-zinc-900">
-                  <img src="${img}" alt="" class="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition" loading="lazy" />
+                  <img src="${getThumb(img)}" onerror="this.onerror=null;this.src='${img}'" alt="" class="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition" loading="lazy" decoding="async" />
                 </div>
               `).join('')}
             </div>
@@ -157,7 +162,7 @@ function openAlbum(index) {
   const grid = document.getElementById('album-photos-grid');
   grid.innerHTML = currentAlbumImages.map((img, i) => `
     <div onclick="openLightbox(${i})" class="break-inside-avoid rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 cursor-pointer group">
-      <img src="${img}" alt="${col.title} ${i + 1}" class="w-full h-auto object-cover group-hover:opacity-90 transition" loading="lazy" />
+      <img src="${getThumb(img)}" onerror="this.onerror=null;this.src='${img}'" alt="${col.title} ${i + 1}" class="w-full h-auto object-cover group-hover:opacity-90 transition" loading="lazy" decoding="async" />
     </div>
   `).join('');
 
@@ -185,6 +190,13 @@ function openLightbox(index) {
 function updateLightbox() {
   document.getElementById('lb-img').src = currentAlbumImages[currentPhotoIndex];
   document.getElementById('lb-counter').textContent = `${currentPhotoIndex + 1} / ${currentAlbumImages.length}`;
+
+  // Precarica in background la foto successiva per renderla istantanea
+  if (currentAlbumImages.length > 1) {
+    const nextIdx = (currentPhotoIndex + 1) % currentAlbumImages.length;
+    const preloadNext = new Image();
+    preloadNext.src = currentAlbumImages[nextIdx];
+  }
 }
 
 document.getElementById('prev-photo')?.addEventListener('click', (e) => {

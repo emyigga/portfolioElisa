@@ -79,11 +79,15 @@
     <section class="space-y-4">
       <div class="flex items-end justify-between">
         <h2 class="text-3xl font-extrabold tracking-tight leading-none">Ultime<br>sessioni</h2>
-        <span id="recent-counter" class="text-xs font-semibold bg-zinc-900 border border-zinc-800 px-3 py-1 rounded-full text-zinc-400">
-          Raccolte
-        </span>
+        <div class="flex items-center gap-2">
+          <span id="recent-counter" class="text-xs font-semibold bg-zinc-900 border border-zinc-800 px-3 py-1 rounded-full text-zinc-400">
+            Raccolte
+          </span>
+          <button id="recent-prev" aria-label="Precedente" class="bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm transition">&larr;</button>
+          <button id="recent-next" aria-label="Successiva" class="bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm transition">&rarr;</button>
+        </div>
       </div>
-
+      
       <div id="recent-carousel" class="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2">
         <!-- Popolato da JS -->
       </div>

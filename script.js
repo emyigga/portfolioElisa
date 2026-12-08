@@ -215,4 +215,18 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+const recentCarousel = document.getElementById('recent-carousel');
+document.getElementById('recent-prev')?.addEventListener('click', () => {
+  recentCarousel?.scrollBy({ left: -350, behavior: 'smooth' });
+});
+document.getElementById('recent-next')?.addEventListener('click', () => {
+  recentCarousel?.scrollBy({ left: 350, behavior: 'smooth' });
+});
+recentCarousel?.addEventListener('wheel', (e) => {
+  if (e.deltaY !== 0) {
+    e.preventDefault();
+    recentCarousel.scrollLeft += e.deltaY;
+  }
+}, { passive: false });
+
 initPortfolio();

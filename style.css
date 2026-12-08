@@ -27,8 +27,17 @@ button { background-color: transparent; cursor: pointer; }
 img { display: block; max-width: 100%; }
 
 /* Utility personalizzate */
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+@media (max-width: 639px) {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+@media (min-width: 640px) {
+  .no-scrollbar::-webkit-scrollbar { height: 6px; }
+  .no-scrollbar::-webkit-scrollbar-track { background: #18181b; border-radius: 9999px; }
+  .no-scrollbar::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 9999px; }
+  .no-scrollbar::-webkit-scrollbar-thumb:hover { background: #811198; }
+}
 .red-pill { background: linear-gradient(180deg, #d244ef 0%, #811198 100%); }
 
 /* Riserva spazio per evitare salti di layout (CLS) al caricamento di foto.json */
@@ -141,6 +150,8 @@ img { display: block; max-width: 100%; }
 .max-h-full { max-height: 100%; }
 .aspect-\[16\/10\] { aspect-ratio: 16 / 10; }
 .aspect-square { aspect-ratio: 1 / 1; }
+.w-8 { width: 2rem; }
+.h-8 { height: 2rem; }
 
 /* Tipografia */
 .text-\[11px\] { font-size: 0.6875rem; line-height: 1rem; }

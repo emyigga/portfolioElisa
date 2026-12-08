@@ -1,0 +1,35 @@
+name: Ottimizza foto in uploads
+
+on:
+  push:
+    paths:
+      - 'uploads/**'
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v4
+
+      - name: Installa ImageMagick
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
+
+      - name: Ridimensiona (max 1600px) e comprimi all'80%
+        run: |
+          find uploads -type f \( -iname "*.jpg" -o -iname "*.jpeg" \) -exec mogrify -resize "1600x1600>" -quality 80 {} +
+
+      - name: Salva le foto ottimizzate su GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add uploads
+          if ! git diff --staged --quiet; then
+            git commit -m "Ottimizzazione automatica immagini [skip ci]"
+            git push
+          fi
